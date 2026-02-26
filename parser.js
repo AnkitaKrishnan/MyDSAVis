@@ -65,9 +65,11 @@ class RecursionParser {
 
     return paramStr.split(",").map((p) => {
       const parts = p.trim().split(/\s+/);
+      // Remove &, *, and [] from parameter names (e.g., int arr[] -> arr)
+      let name = parts[parts.length - 1].replace(/[&*\[\]]/g, "");
       return {
         type: parts.slice(0, -1).join(" "),
-        name: parts[parts.length - 1].replace(/[&*]/g, ""),
+        name: name,
       };
     });
   }
