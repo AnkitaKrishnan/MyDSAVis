@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recursion Tree Visualizer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🌳 Recursion Tree Visualizer</h1>
+        <p>Paste your C++ recursive function and visualize the call tree</p>
+      </header>
+
+      <div class="main-content">
+        <div class="input-panel">
+          <div class="code-section">
+            <h3>C++ Code</h3>
+            <textarea
+              id="codeInput"
+              placeholder="Paste your C++ recursive function here..."
+            >
+int fib(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}</textarea
+            >
+          </div>
+
+          <div class="right-section">
+            <div class="params-section">
+              <h3>Function Call</h3>
+              <div class="input-row">
+                <div class="input-group">
+                  <label for="funcName">Function Name</label>
+                  <input
+                    type="text"
+                    id="funcName"
+                    value="fib"
+                    placeholder="e.g., fib"
+                  />
+                </div>
+                <div class="input-group">
+                  <label for="funcParams">Parameters</label>
+                  <input
+                    type="text"
+                    id="funcParams"
+                    value="3"
+                    placeholder="e.g., 3 or 5, 10"
+                  />
+                </div>
+              </div>
+              <button id="visualizeBtn" onclick="visualizeRecursion()">
+                <span>▶</span> Visualize Recursion
+              </button>
+            </div>
+
+            <div class="examples-section">
+              <h3>Examples</h3>
+              <div class="example-buttons">
+                <button onclick="loadExample('fibonacci')">Fibonacci</button>
+                <button onclick="loadExample('factorial')">Factorial</button>
+                <button onclick="loadExample('power')">Power</button>
+                <button onclick="loadExample('gcd')">GCD</button>
+                <button onclick="loadExample('sum')">Array Sum</button>
+                <button onclick="loadExample('coinCombo')">Coin Combo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visualization-panel">
+          <div class="viz-header">
+            <h3>Recursion Tree</h3>
+            <div class="viz-controls">
+              <button
+                onclick="saveAsImage()"
+                id="saveBtn"
+                title="Save as Image"
+              >
+                💾
+              </button>
+              <button
+                onclick="toggleViewMode()"
+                id="viewModeBtn"
+                title="Toggle View"
+              >
+                📝
+              </button>
+              <button onclick="zoomIn()" title="Zoom In">+</button>
+              <button onclick="zoomOut()" title="Zoom Out">-</button>
+              <button onclick="resetZoom()" title="Reset">↺</button>
+            </div>
+          </div>
+          <div id="treeContainer">
+            <div id="tree" class="tree">
+              <p class="placeholder">Your recursion tree will appear here</p>
+            </div>
+          </div>
+          <div id="stats" class="stats hidden">
+            <span id="totalCalls">Total Calls: 0</span>
+            <span id="maxDepth">Max Depth: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close" onclick="closeError()">&times;</span>
+          <h3>⚠️ Error</h3>
+          <p id="errorMessage"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="parser.js"></script>
+    <script src="visualizer.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
