@@ -54,7 +54,7 @@ const examples = {
   },
 
   sum: {
-    code: `int sumArray(int vector<int> &arr, int n) {
+    code: `int sumArray(int arr[], int n) {
     if (n <= 0) {
         return 0;
     }
