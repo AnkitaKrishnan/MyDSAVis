@@ -86,8 +86,9 @@ class RecursionParser {
       [/(\w+)\.size\(\)/g, "$1.length"],
       [/(\w+)\.length\(\)/g, "$1.length"],
 
-      // String operations
-      [/(\w+)\.substr\(([^,]+),\s*([^)]+)\)/g, "$1.substring($2, $2 + $3)"],
+      // String operations - single arg substr must come before two-arg
+      [/(\w+)\.substr\(([^,)]+)\)/g, "$1.substring($2)"],
+      [/(\w+)\.substr\(([^,)]+),\s*([^)]+)\)/g, "$1.substring($2, $2 + $3)"],
       [/(\w+)\.empty\(\)/g, "($1.length === 0)"],
 
       // to_string function - convert to String()
